@@ -70,10 +70,11 @@ models:
           dbt_utils.generate_surrogate_key over every column except filer_id.
           Compared with the stored value to detect changed filers.
       - name: updated_at
-        description: Time of the dbt run that last inserted or changed this filer.
+        description: >
+          ET time (TIMESTAMP_TZ, -05:00) of the dbt run that last inserted or changed this filer.
       - name: loaded_at
         description: >
-          Time of the dbt run that first inserted this filer. Excluded from the
+          ET time (TIMESTAMP_TZ, -05:00) of the dbt run that first inserted this filer. Excluded from the
           merge, so it never changes. Reset if the table is dropped.
 
   - name: fct_trades
@@ -134,14 +135,21 @@ models:
       - name: filing_date
         description: >
           Date the filing was submitted. Weekend dates are valid electronic
-          filings.
+          filings. No timezone in the source; assumed to be an Eastern (ET)
+          calendar day, since the Senate e-filing deadline is 11:59pm ET.
+          Unverified for House and OGE (their guides state no timezone).
         config:
           meta:
             sources:
               - https://ethics.house.gov/wp-content/uploads/2026/07/7-8-2026-2025-Published-Instruction-Guide.pdf
+              - https://www.ethics.senate.gov/public/index.cfm/financial-disclosure-instructions
+              - https://www.oge.gov/web/278eGuide.nsf/Form_278-T
       - name: ingested_at
         description: >
-          Source pipeline timestamp (no time zone, consistent with UTC) of the last
+          Source pipeline timestamp, stored as TIMESTAMP_TZ in ET (-05:00, Etc/GMT+5).
+          The source has no zone and does not document it; the raw value is assumed
+          UTC from the commit-time check (0 values after the commit time) and converted
+          to ET. Time of the last
           time the source ingested (scraped and parsed) the trade. For a new trade
           it is set shortly before the trade is first published (median 0.5 hours
           before the commit). Overwritten when the source re-ingests or reparses
@@ -269,12 +277,12 @@ models:
           trades.
       - name: loaded_at
         description: >
-          Time of the dbt run that first inserted this trade. Excluded from the
+          ET time (TIMESTAMP_TZ, -05:00) of the dbt run that first inserted this trade. Excluded from the
           merge, so it never changes. Reset if the table is dropped (not
           recoverable from the source).
       - name: updated_at
         description: >
-          Time of the dbt run that last inserted or changed this trade. Also set
+          ET time (TIMESTAMP_TZ, -05:00) of the dbt run that last inserted or changed this trade. Also set
           when only ingested_at changed (source reparse).
 
   - name: fct_trades_ret

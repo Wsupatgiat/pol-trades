@@ -64,7 +64,7 @@ def to_csv_gz(rows, columns):
 
 
 @dag(
-	start_date=datetime(2026, 10, 1),
+	start_date=datetime(2026, 10, 1, tz="Etc/GMT+5"),
 	schedule=None,
 	catchup=False,
 	tags=["pol_trades", "raw"],
@@ -77,7 +77,7 @@ def upload_pol_trades():
 		import io
 		import json
 		import tarfile
-		from datetime import datetime, timezone
+		from datetime import datetime
 		from pathlib import PurePosixPath
 
 		import requests
@@ -90,7 +90,8 @@ def upload_pol_trades():
 		sha = requests.get(f"https://api.github.com/repos/{REPO}/commits/main", timeout=60).json()["sha"]
 		archive = requests.get(f"https://codeload.github.com/{REPO}/tar.gz/{sha}", timeout=60).content
 
-		snapshot_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+		# local date; the container runs on Etc/GMT+5 (Dockerfile TZ)
+		snapshot_date = datetime.now().strftime("%Y-%m-%d")
 		prefix = f"pol_trades/snapshot_date={snapshot_date}/sha={sha}/"
 
 		filers, trades = [], []

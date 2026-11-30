@@ -27,7 +27,7 @@ dbt_models = DbtDag(
 	project_config=ProjectConfig(DBT_PROJECT_PATH),
 	profile_config=profile_config,
 	execution_config=ExecutionConfig(dbt_executable_path=DBT_EXECUTABLE_PATH),
-	start_date=datetime(2026, 10, 1),
+	start_date=datetime(2026, 10, 1, tz="Etc/GMT+5"),
 	schedule=None,
 	catchup=False,
 	tags=["pol_trades", "dbt"],

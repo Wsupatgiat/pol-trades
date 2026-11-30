@@ -24,5 +24,5 @@ select
 from {{ ref('dim_filers') }} df
 inner join {{ ref('fct_trades') }} ft
 	on df.filer_id = ft.filer_id
--- TODO: timezone. Both sides use the session timezone for now
+-- loaded_at and the session timezone are both ET (-05:00), so both sides compare ET dates
 where to_date(ft.loaded_at) = current_date()

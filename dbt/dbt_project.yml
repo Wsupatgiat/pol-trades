@@ -9,6 +9,10 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
+# session timezone in ET, fixed -05:00 (also the Snowflake account setting)
+on-run-start:
+  - "alter session set timezone = 'Etc/GMT+5'"
+
 # seeds:
   # Builds seeds into '<your_schema_name>_raw'
   # dbt:

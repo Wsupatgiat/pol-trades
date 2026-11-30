@@ -3,6 +3,9 @@
 # Output: /var/log/cloud-init-output.log
 set -euo pipefail
 
+# host clock in ET, fixed -05:00 (Etc/GMT+5 = UTC-05:00, IANA sign is inverted)
+timedatectl set-timezone Etc/GMT+5
+
 # Docker and the Astro CLI (pinned to the version used locally)
 apt-get update
 apt-get install -y docker.io docker-compose-v2 docker-buildx git

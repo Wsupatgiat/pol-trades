@@ -31,6 +31,12 @@ resource "snowflake_warehouse" "data_wh" {
 	warehouse_size = "X-SMALL"
 }
 
+# Account-wide default timezone (ET, fixed -05:00); sessions, dbt current_timestamp() and current_date() use it
+resource "snowflake_account_parameter" "timezone" {
+	key   = "TIMEZONE"
+	value = "Etc/GMT+5"
+}
+
 # ===================== databases =====================
 resource "snowflake_database" "raw" {
 	name = "RAW"
