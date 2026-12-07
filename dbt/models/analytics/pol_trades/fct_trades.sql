@@ -74,7 +74,7 @@ with stg as (
 )
 select
 	stg.*,
-	-- session timezone is Etc/GMT+5 (Snowflake account parameter, also set by dbt on-run-start), so the offset is -05:00
+	-- ET (-05:00)
 	current_timestamp()::timestamp_tz as loaded_at,
 	current_timestamp()::timestamp_tz as updated_at
 from stg
