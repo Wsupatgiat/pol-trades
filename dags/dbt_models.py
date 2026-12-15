@@ -17,8 +17,7 @@ profile_config = ProfileConfig(
 	target_name="testing",
 	profile_mapping=SnowflakePrivateKeyPemProfileMapping(
 		conn_id=SNOWFLAKE_CONN_ID,
-		# the connection has database=raw and no schema; override both for dbt
-		profile_args={"database": "staging", "schema": "testing"},
+		profile_args={"schema": "testing"},
 	),
 )
 
