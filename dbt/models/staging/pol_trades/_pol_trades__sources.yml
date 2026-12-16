@@ -5,9 +5,9 @@ sources:
     description: >
       Snapshot of kadoa-org/congress-trading-monitor (public/data/filer/*.json),
       loaded by the upload_pol_trades DAG. All columns varchar, loaded as-is;
-      nulls arrive as SQL null.
+      nulls arrive as SQL null. Read from raw.pol_trades by every target.
     database: raw
-    schema: "{{ target.schema }}"
+    schema: "pol_trades"
     config:
       meta:
         sources:
