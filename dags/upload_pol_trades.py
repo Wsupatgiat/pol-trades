@@ -1,4 +1,4 @@
-"""Manually triggered DAG: upload the latest congress-trading-monitor snapshot to S3 as
+"""Daily DAG (18:00 ET, fixed -05:00): upload the latest congress-trading-monitor snapshot to S3 as
 two gzipped CSVs, then COPY them into raw.<schema>.filers / trades (truncate, then load).
 
 extract_raw is ported as-is from data_profiling/upload_raw/upload_s3.py (no validation).
@@ -55,8 +55,8 @@ def to_csv_gz(rows, columns):
 	import io
 
 	buf = io.StringIO()
-	# fieldnames fixed so column order is stable; a key not in columns raises ValueError
-	writer = csv.DictWriter(buf, fieldnames=columns)
+	# fieldnames fixed so column order is stable; keys not in columns are dropped
+	writer = csv.DictWriter(buf, fieldnames=columns, extrasaction="ignore")
 	writer.writeheader()
 	for row in rows:
 		writer.writerow({**{k: NULL for k in columns}, **{k: v for k, v in row.items() if v is not None}})
@@ -65,11 +65,11 @@ def to_csv_gz(rows, columns):
 
 @dag(
 	start_date=datetime(2026, 10, 1, tz="Etc/GMT+5"),
-	schedule=None,
+	schedule="0 18 * * *",
 	catchup=False,
 	tags=["pol_trades", "raw"],
 	default_args={"retries": 2},
-	params={"schema": Param("testing", enum=["testing", "pol_trades"])},
+	params={"schema": Param("pol_trades", enum=["testing", "pol_trades"])},
 )
 def upload_pol_trades():
 	@task
