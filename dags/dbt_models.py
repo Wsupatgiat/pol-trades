@@ -28,7 +28,7 @@ for target, schema in target_schema.items():
 		),
 	)
 
-	dbt_models = DbtDag(
+	globals()[f"dbt_models_{target}"] = DbtDag(
 		dag_id=f"dbt_models_{target}",
 		project_config=ProjectConfig(DBT_PROJECT_PATH),
 		profile_config=profile_config,
