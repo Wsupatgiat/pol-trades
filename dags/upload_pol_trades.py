@@ -39,6 +39,7 @@ LOAD_SQL = [
 		type = csv
 		parse_header = true
 		field_optionally_enclosed_by = '"'
+		escape_unenclosed_field = none
 		compression = gzip
 		null_if = ('\\\\N')
 	)
