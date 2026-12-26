@@ -1,5 +1,6 @@
-"""Manually triggered DAGs: run the dbt project in dbt/ with Cosmos, one DAG per target
-(dbt_models_dev builds the testing schemas, dbt_models_prod the pol_trades schemas).
+"""Run the dbt project in dbt/ with Cosmos, one DAG per target: dbt_models_dev (manual trigger)
+builds the testing schemas, dbt_models_prod (daily, 18:30 ET, fixed -05:00) the pol_trades schemas.
+The 18:30 run does not check that the 18:00 upload_pol_trades load succeeded.
 Cosmos turns each dbt model into an Airflow task (run + test). The dbt profile is built
 from the snowflake_default Airflow connection, so there is no profiles.yml."""
 
@@ -18,6 +19,12 @@ target_schema = {
 	"prod": "pol_trades"
 }
 
+# None = manual trigger only
+target_schedule = {
+	"dev": None,
+	"prod": "30 18 * * *",
+}
+
 for target, schema in target_schema.items():
 	profile_config = ProfileConfig(
 		profile_name="pol-trades",
@@ -34,7 +41,7 @@ for target, schema in target_schema.items():
 		profile_config=profile_config,
 		execution_config=ExecutionConfig(dbt_executable_path=DBT_EXECUTABLE_PATH),
 		start_date=datetime(2026, 10, 1, tz="Etc/GMT+5"),
-		schedule=None,
+		schedule=target_schedule[target],
 		catchup=False,
 		tags=["pol_trades", "dbt"],
 		default_args={"retries": 2},
