@@ -144,21 +144,6 @@ models:
               - https://ethics.house.gov/wp-content/uploads/2026/07/7-8-2026-2025-Published-Instruction-Guide.pdf
               - https://www.ethics.senate.gov/public/index.cfm/financial-disclosure-instructions
               - https://www.oge.gov/web/278eGuide.nsf/Form_278-T
-      - name: ingested_at
-        description: >
-          Source pipeline timestamp, stored as TIMESTAMP_TZ in ET (-05:00, Etc/GMT+5).
-          The source has no zone and does not document it; the raw value is assumed
-          UTC from the commit-time check (0 values after the commit time) and converted
-          to ET. Time of the last
-          time the source ingested (scraped and parsed) the trade. For a new trade
-          it is set shortly before the trade is first published (median 0.5 hours
-          before the commit). Overwritten when the source re-ingests or reparses
-          the filing, usually with no other value changing; not updated by the
-          source's later data fixes. Not documented by the source.
-        config:
-          meta:
-            sources:
-              - "Data check: kadoa-org/congress-trading-monitor commit history 2026-04-22 to 2026-11-24 (data_profiling/source_diff/column_changes.py, ingested_at_timing.py)"
       - name: owner
         description: >
           spouse, joint, dependent child, dependent joint or self. House codes
@@ -272,9 +257,8 @@ models:
               - https://www.oge.gov/web/278eGuide.nsf/Form_278-T
       - name: row_hash
         description: >
-          dbt_utils.generate_surrogate_key over every column except trade_id,
-          including ingested_at. Compared with the stored value to detect changed
-          trades.
+          dbt_utils.generate_surrogate_key over every column except trade_id.
+          Compared with the stored value to detect changed trades.
       - name: loaded_at
         description: >
           ET time (TIMESTAMP_TZ, -05:00) of the dbt run that first inserted this trade. Excluded from the
@@ -282,8 +266,7 @@ models:
           recoverable from the source).
       - name: updated_at
         description: >
-          ET time (TIMESTAMP_TZ, -05:00) of the dbt run that last inserted or changed this trade. Also set
-          when only ingested_at changed (source reparse).
+          ET time (TIMESTAMP_TZ, -05:00) of the dbt run that last inserted or changed this trade.
 
   - name: fct_trades_ret
     description: >

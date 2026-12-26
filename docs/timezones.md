@@ -30,7 +30,6 @@ ___
  | transaction_date  | varchar | none     | `YYYY-MM-DD` as filed                     |
  | notification_date | varchar | none     | `YYYY-MM-DD` as filed                     |
  | filing_date       | varchar | none     | `YYYY-MM-DD` as filed                     |
- | ingested_at       | varchar | none     | `YYYY-MM-DD HH:MM:SS` as filed, no offset |
 
 ### stg_trades
  | column            | type         | timezone     | remark                                                                                                                  |
@@ -38,7 +37,6 @@ ___
  | transaction_date  | DATE         | none         | calendar day as filed                                                                                                   |
  | notification_date | DATE         | none         | calendar day as filed                                                                                                   |
  | filing_date       | DATE         | Eastern (ET) | Assumed: Senate e-filing deadline is 11:59pm ET; House and OGE guides state no timezone                                 |
- | ingested_at       | TIMESTAMP_TZ | ET (-05:00)  | Raw value assumed UTC (no zone in the source, 0 of 75,823 values after their commit time), converted with `convert_timezone` |
 
 ### dim_filers
  | column     | type         | timezone    | remark                                                                          |
@@ -52,7 +50,6 @@ ___
  | transaction_date  | DATE         | none         | from stg_trades                                                                 |
  | notification_date | DATE         | none         | from stg_trades                                                                 |
  | filing_date       | DATE         | Eastern (ET) | Assumed, see stg_trades                                                         |
- | ingested_at       | TIMESTAMP_TZ | ET (-05:00)  | Assumed UTC, converted, see stg_trades                                          |
  | loaded_at         | TIMESTAMP_TZ | ET (-05:00)  | `current_timestamp()::timestamp_tz`, offset from the session timezone |
  | updated_at        | TIMESTAMP_TZ | ET (-05:00)  | `current_timestamp()::timestamp_tz`, offset from the session timezone |
 

@@ -16,8 +16,6 @@ typed as (
 		try_to_date(notification_date) as notification_date,
 		-- format: YYYY-MM-DD, assumed Eastern calendar day (no timezone in the source)
 		try_to_date(filing_date) as filing_date,
-		-- format: YYYY-MM-DD HH:MI:SS, no zone in the source; assumed UTC, converted to ET (-05:00)
-		convert_timezone('Etc/GMT+5', try_to_timestamp_tz(ingested_at || ' +0000', 'YYYY-MM-DD HH24:MI:SS TZHTZM')) as ingested_at,
 		owner,
 		ticker,
 		asset_name,
@@ -60,7 +58,6 @@ select
 	transaction_date,
 	notification_date,
 	filing_date,
-	ingested_at,
 	case owner
 		when 'SP' then 'spouse'
 		when 'Spouse' then 'spouse'

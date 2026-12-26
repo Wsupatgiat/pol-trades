@@ -20,7 +20,7 @@ REPO = "kadoa-org/congress-trading-monitor"
 FILER_COLUMNS = ["id", "full_name", "branch", "chamber", "party", "state", "agency", "level", "office", "photo_url"]
 TRADE_COLUMNS = ["id", "filer_id", "filing_id", "source_id", "filing_type", "transaction_date", "notification_date",
 	"filing_date", "owner", "ticker", "asset_name", "asset_type", "transaction_type", "amount_range_low",
-	"amount_range_high", "amount_range_label", "comment", "is_late", "days_to_file", "ingested_at",
+	"amount_range_high", "amount_range_label", "comment", "is_late", "days_to_file",
 	"notification_received_over_30d", "doc_url", "ret_since", "excess_since", "ret_30d", "ret_1y", "row_index"]
 NULL = "\\N"
 

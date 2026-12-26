@@ -21,8 +21,6 @@ with stg as (
 		notification_date,
 		-- format: YYYY-MM-DD
 		filing_date,
-		-- format: YYYY-MM-DD HH:MI:SS
-		ingested_at,
 		owner,
 		ticker,
 		ticker_root,
@@ -50,7 +48,6 @@ with stg as (
 				'transaction_date',
 				'notification_date',
 				'filing_date',
-				'ingested_at',
 				'owner',
 				'ticker',
 				'ticker_root',
