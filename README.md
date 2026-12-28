@@ -113,9 +113,6 @@ terraform -chdir=infra/aws apply
 
 Then open the AWS confirmation email and confirm the subscription. No alerts arrive until you do.
 
-Terraform state is stored locally in `infra/*/terraform.tfstate`. Keep these files:
-without them, Terraform no longer tracks what it created.
-
 ### 7. Open Airflow
 
 The first boot installs Docker and the Astro CLI, then builds the image. Check progress with:
