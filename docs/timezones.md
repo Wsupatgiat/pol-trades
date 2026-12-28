@@ -12,7 +12,7 @@ ___
  | EC2 host                | ET (-05:00)    | `timedatectl set-timezone Etc/GMT+5` in `infra/aws/user_data.sh` (first boot only) |
  | Airflow container OS    | ET (-05:00)    | `ENV TZ=Etc/GMT+5` in `Dockerfile` (tzdata is in the image, checked 2026-12-01)  |
  | Airflow                 | ET (-05:00)    | `ENV AIRFLOW__CORE__DEFAULT_TIMEZONE=Etc/GMT+5` in `Dockerfile`                  |
- | DAG `start_date`        | ET (-05:00)    | `datetime(..., tz="Etc/GMT+5")` in both DAGs                                     |
+ | DAG `start_date`        | ET (-05:00)    | `datetime(..., tz="Etc/GMT+5")` in all DAG files                                 |
  | S3 `snapshot_date` path | ET (-05:00)    | `datetime.now()` in `dags/upload_pol_trades.py`, relies on the container `TZ`    |
  | Snowflake account       | ET (-05:00)    | `snowflake_account_parameter.timezone` in `infra/snowflake/main.tf`              |
  | dbt                     | ET (-05:00)    | `on-run-start: alter session set timezone = 'Etc/GMT+5'` in `dbt/dbt_project.yml` |

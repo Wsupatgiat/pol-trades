@@ -24,7 +24,7 @@ resource "snowflake_table" "raw_pol_trades_filers" {
 	dynamic "column" {
 		for_each = local.filers_columns
 		content {
-			# Uppercase so unquoted references (e.g. in the connector) resolve
+			# Uppercase so unquoted references (e.g. in COPY INTO and dbt) resolve
 			name = upper(column.value)
 			type = "VARCHAR"
 		}

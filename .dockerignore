@@ -27,7 +27,6 @@ data_profiling/
 
 # Not needed at runtime
 infra/
-bootstrap-snowflake/
 README.md
 
 # Python / tool caches

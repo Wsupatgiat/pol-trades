@@ -1,7 +1,7 @@
 """Daily DAG (18:00 ET, fixed -05:00): upload the latest congress-trading-monitor snapshot to S3 as
 two gzipped CSVs, then COPY them into raw.<schema>.filers / trades (truncate, then load).
 
-extract_raw is ported as-is from data_profiling/upload_raw/upload_s3.py (no validation).
+extract_raw does not validate the source files.
 Snowflake reads the files straight from S3 using the aws_default connection's keys,
 passed inline in COPY INTO (no stage / storage integration yet). The rendered SQL shows
 the access key id in the UI and task logs; the secret key is masked by Airflow."""
