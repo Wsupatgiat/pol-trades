@@ -18,3 +18,9 @@ resource "aws_ssm_parameter" "aws_default" {
 	value_wo         = regex("AIRFLOW_CONN_AWS_DEFAULT='?(\\{.*\\})'?", file("${path.module}/../../.env"))[0]
 	value_wo_version = 1
 }
+
+resource "aws_ssm_parameter" "notify_trades_arn" {
+	name  = "/pol-trades/new_trades_topic_arn"
+	type  = "String"
+	value = aws_sns_topic.notify_trades_topic.arn
+}
