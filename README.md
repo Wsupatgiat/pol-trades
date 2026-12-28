@@ -136,3 +136,31 @@ In the Airflow UI, turn on each DAG if it is paused
  | 18:00 | `upload_pol_trades` | loads the latest data                   |
  | 18:30 | `dbt_models_prod`   | builds the staging and analytics tables |
  | 19:00 | `notify_filings`    | emails new trades                       |
+
+## Deploy code changes
+
+Push your changes to GitHub `main`, then pull them on the instance:
+
+```bash
+bash scripts/deploy.sh
+```
+
+If you changed the `Dockerfile`, `requirements.txt`, `dbt-requirements.txt` or `packages.txt`,
+also restart Airflow to rebuild the image:
+
+```bash
+bash scripts/restart.sh
+```
+
+## Scripts
+
+Run these from your machine. They need the AWS CLI, the Terraform state in `infra/aws/`
+and, for `airflow-ui.sh`, the Session Manager plugin.
+
+ | script            | what it does                                                                  |
+ |-------------------|-------------------------------------------------------------------------------|
+ | `airflow-ui.sh`   | opens a tunnel to the Airflow UI at http://localhost:8080, Ctrl+C closes it   |
+ | `deploy.sh`       | pulls the latest pushed code on the instance                                  |
+ | `check-deploy.sh` | checks whether the instance's code matches GitHub `main`, changes nothing     |
+ | `restart.sh`      | restarts Airflow and rebuilds the image                                       |
+ | `status.sh`       | shows the state of the instance, Airflow service, containers and health check |
